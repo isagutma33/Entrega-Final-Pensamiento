@@ -82,11 +82,10 @@ fondoSifrinita = loadImage("assets/fondo sifrinita.jpg");
   imagenEstrella = loadImage("assets/estrella.png");
   imagenCorazon = loadImage("assets/corazon.png");
 
-  //fotos personajes 
-  let imagenMujer = loadImage("assets/imagen mujer.png");
-  let siluetaHombre = loadImage("assets/silueta hombre de lado.png");
-let siluetaMujer = loadImage("assets/silueta mujer de lado.png");
-
+ // Cargamos las imágenes en las variables declaradas arriba.
+imagenMujer = loadImage("assets/imagen mujer.png");
+siluetaHombre = loadImage("assets/silueta hombre de lado.png");
+siluetaMujer = loadImage("assets/silueta mujer de lado.png");
 }
 
 function setup() {
@@ -330,13 +329,12 @@ rect(45, 215, 810, 280);
       circle(740, 270, 65);
 
 // Personas que están en la fiesta.
-image(imagenPersona1, 140, 325, 80, 145);
-image(imagenPersona2, 300, 310, 80, 160);
-image(imagenPersona1, 460, 330, 80, 140);
+image(siluetaHombre, 140, 325, 80, 145);
+image(siluetaMujer, 300, 310, 80, 160);
+image(siluetaHombre, 460, 330, 80, 140);
 
-// Persona que el visitante debe encontrar.
-// Su imagen queda dentro de la zona donde se puede hacer clic.
-image(imagenPersona2, 640, 300, 80, 170);
+// Persona que debemos encontrar.
+image(imagenMujer, 640, 300, 80, 170);
 
 // Mientras no la encontremos, podemos explorar con el foco.
 if (personaEncontrada === false) {
@@ -356,7 +354,7 @@ if (personaEncontrada === false) {
     mouseY > 300 && mouseY < 420
   ) {
     // Dibujamos el personaje encima de la luz.
-    image(imagenPersona2, 640, 300, 80, 170);
+   image(imagenMujer, 640, 300, 80, 170);
 
     fill(255);
     textSize(13);
@@ -370,7 +368,7 @@ if (personaEncontrada === false) {
   circle(680, 365, 200);
 
   // Dibujamos el personaje encima del foco.
-  image(imagenPersona2, 640, 300, 80, 170);
+  image(imagenMujer, 640, 300, 80, 170);
 }
       // Texto debajo de la escena.
       fill(30);
@@ -423,16 +421,7 @@ rect(45, 215, 810, 280);
 
      image(siluetaHombre, 200, 265, 120, 195);
      image(siluetaMujer, 600, 265, 120, 195);
-      // Personaje derecho.
-      fill(180, 40, 50);
-      circle(660, 290, 55);
-      rect(630, 325, 60, 100, 10);
-
-      stroke(180, 40, 50);
-      strokeWeight(8);
-      line(645, 420, 635, 460);
-      line(675, 420, 685, 460);
-      noStroke();
+     
 
      // Imagen del corazón centrada en su zona de arrastre.
 image(
@@ -557,32 +546,9 @@ image(fondoSifrinita, 45, 215, 810, 250);
       circle(180, 270, 75);
       circle(700, 280, 100);
 
-      // Primer personaje provisional.
-      fill(45);
-      circle(350, 290, 50);
-      rect(325, 320, 50, 85, 10);
-
-      // Brazos y piernas.
-      stroke(45);
-      strokeWeight(8);
-      line(330, 335, 300, 365);
-      line(370, 335, 400, 310);
-      line(338, 400, 320, 440);
-      line(362, 400, 380, 440);
-
-      // Segundo personaje provisional.
-      noStroke();
-      fill(180, 40, 50);
-      circle(530, 290, 50);
-      rect(505, 320, 50, 85, 10);
-
-      stroke(180, 40, 50);
-      strokeWeight(8);
-      line(510, 335, 480, 310);
-      line(550, 335, 580, 365);
-      line(518, 400, 500, 440);
-      line(542, 400, 560, 440);
-      noStroke();
+      // Personajes dentro del espacio de baile.
+image(siluetaHombre, 290, 260, 120, 190);
+image(siluetaMujer, 470, 260, 120, 190);
 
       // Franja donde se revela la frase.
       fill(255);
