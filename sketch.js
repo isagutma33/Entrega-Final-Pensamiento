@@ -68,10 +68,10 @@ function preload() {
   audio911 = loadSound("assets/911.mp3");
   audioIbiza = loadSound("assets/IBIZA.mp3");
 
-fondoSifrinita = loadImage("assets/fondo-sifrinita.jpg");
-  fondoMadrid = loadImage("assets/fondo-madrid.jpg");
-  fondo911 = loadImage("assets/fondo-911.jpg");
-  fondoIbiza = loadImage("assets/fondo-ibiza.jpg");
+fondoSifrinita = loadImage("assets/fondo sifrinita.jpg");
+  fondoMadrid = loadImage("assets/fondo madrid.jpg");
+  fondo911 = loadImage("assets/fondo 911.jpg");
+  fondoIbiza = loadImage("assets/fondo ibiza.jpg");
 
   // Objetos que el visitante puede arrastrar.
   imagenLabial = loadImage("assets/labial.png");
@@ -773,60 +773,20 @@ if (
     return;
   }
 
-  // Los cinco botones están en la misma franja.
-if (mouseY > 525 && mouseY < 575) {
+// Volver al inicio desde una escena.
+if (
+  mouseX > 45 && mouseX < 205 &&
+  mouseY > 30 && mouseY < 75
+) {
+  detenerMusica();
 
-  // LA CURA.
-  if (mouseX > 45 && mouseX < 195) {
-    pantalla = 11;
-    recuerdo = 0;
+  pantalla = 0;
+  recuerdo = 0;
 
-    iniciarMusica(audioCura);
-  }
-
-  // SIFRINITA.
-  else if (mouseX > 210 && mouseX < 360) {
-    pantalla = 12;
-
-    fraseSifrinita = false;
-    labialX = 100;
-    labialY = 400;
-    arrastrandoLabial = false;
-
-    iniciarMusica(audioSifrinita);
-  }
-
-  // MADRID.
-  else if (mouseX > 375 && mouseX < 525) {
-    pantalla = 13;
-
-    estrellaX = 100;
-    estrellaY = 330;
-    recorridoMadrid = 0;
-    arrastrandoEstrella = false;
-
-    iniciarMusica(audioMadrid);
-  }
-
-  // 911.
-  else if (mouseX > 540 && mouseX < 690) {
-    pantalla = 14;
-
-    corazonX = 360;
-    corazonY = 360;
-    corazonEntregado = false;
-    arrastrandoCorazon = false;
-
-    iniciarMusica(audio911);
-  }
-
-  // IBIZA.
-  else if (mouseX > 705 && mouseX < 855) {
-    pantalla = 15;
-    personaEncontrada = false;
-
-    iniciarMusica(audioIbiza);
-  }
+  arrastrandoLabial = false;
+  arrastrandoEstrella = false;
+  arrastrandoCorazon = false;
+}
 }
 
   } else {
