@@ -39,37 +39,21 @@ let arrastrandoCorazon = false;
 let corazonEntregado = false;
 let personaEncontrada = false;
 
-async function setup() {
-  // Tamaño del lienzo.
-  createCanvas(900, 650);
+function preload() {
+  foto = loadImage("assets/images.jpeg");
+  fotoReencuentro = loadImage("assets/reencuentro.jpg");
+  fotoDeseo = loadImage("assets/deseo.jpg");
+  fotoApego = loadImage("assets/apego.jpg");
+  audioCura = loadSound("assets/LA CURA.mp3");
+}
 
-  // Tipografía común a todas las escenas.
+function setup() {
+  createCanvas(900, 650);
   textFont("Arial");
 
-  // Foto de la página principal.
-  foto = await loadImage("assets/images.jpeg");
-
-  // Fotografías de LA CURA.
-  fotoReencuentro = await loadImage(
-    "assets/reencuentro.jpg"
-  );
-
-  fotoDeseo = await loadImage(
-    "assets/deseo.jpg"
-  );
-
-  fotoApego = await loadImage(
-    "assets/apego.jpg"
-  );
-
-  // Cargar la canción LA CURA
-  audioCura = await loadSound("assets/LA CURA.mp3");
-
-  // Actualizar el botón cuando termine la canción.
   audioCura.onended(function() {
     curaSonando = false;
   });
-
 }
 
 function draw() {
