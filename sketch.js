@@ -725,168 +725,130 @@ if (
 }
 
 function mousePressed() {
+  if (pantalla === 0) {
+    if (mouseY >= 525 && mouseY <= 575) {
+      const canciones = [
+        { inicio: 45, fin: 195, portada: 11, audio: audioCura },
+        { inicio: 210, fin: 360, portada: 12, audio: audioSifrinita },
+        { inicio: 375, fin: 525, portada: 13, audio: audioMadrid },
+        { inicio: 540, fin: 690, portada: 14, audio: audio911 },
+        { inicio: 705, fin: 855, portada: 15, audio: audioIbiza }
+      ];
 
-// Botón de música para cualquier canción.
-if (
-  (pantalla >= 1 && pantalla <= 5) ||
-  (pantalla >= 11 && pantalla <= 15)
-) {
+      const seleccion = canciones.find(
+        cancion => mouseX >= cancion.inicio && mouseX <= cancion.fin
+      );
+
+      if (seleccion) {
+        pantalla = seleccion.portada;
+        audioActual = seleccion.audio;
+
+        recuerdo = 0;
+        fraseSifrinita = false;
+        labialX = 100;
+        labialY = 400;
+        arrastrandoLabial = false;
+        estrellaX = 100;
+        estrellaY = 330;
+        recorridoMadrid = 0;
+        arrastrandoEstrella = false;
+        corazonX = 360;
+        corazonY = 360;
+        corazonEntregado = false;
+        arrastrandoCorazon = false;
+        personaEncontrada = false;
+      }
+    }
+    return;
+  }
+
   if (
-    mouseX > 620 && mouseX < 855 &&
-    mouseY > 30 && mouseY < 75
+    mouseX >= 620 && mouseX <= 855 &&
+    mouseY >= 30 && mouseY <= 75 &&
+    ((pantalla >= 1 && pantalla <= 5) ||
+      (pantalla >= 11 && pantalla <= 15))
   ) {
     if (audioActual) {
-      if (musicaSonando === true) {
+      if (musicaSonando) {
         detenerMusica();
       } else {
-        userStartAudio();
-        audioActual.play();
-        musicaSonando = true;
+        iniciarMusica(audioActual);
       }
     }
-
-    // Este clic ya fue atendido.
     return;
   }
-}
 
-      // Botones de los separadores.
   if (pantalla >= 11 && pantalla <= 15) {
-
-    // Entrar a la canción.
     if (
-      mouseX > 65 && mouseX < 295 &&
-      mouseY > 440 && mouseY < 495
+      mouseX >= 65 && mouseX <= 295 &&
+      mouseY >= 440 && mouseY <= 495
     ) {
-      pantalla = pantalla - 10;
-    }
-
-    // Regresar al inicio.
-    else if (
-      mouseX > 65 && mouseX < 295 &&
-      mouseY > 525 && mouseY < 570
+      pantalla -= 10;
+    } else if (
+      mouseX >= 65 && mouseX <= 295 &&
+      mouseY >= 525 && mouseY <= 570
     ) {
+      detenerMusica();
       pantalla = 0;
     }
-
-    // Este clic ya fue atendido en el separador.
     return;
   }
 
-// Volver al inicio desde una escena.
-if (
-  mouseX > 45 && mouseX < 205 &&
-  mouseY > 30 && mouseY < 75
-) {
-  detenerMusica();
-
-  pantalla = 0;
-  recuerdo = 0;
-
-  arrastrandoLabial = false;
-  arrastrandoEstrella = false;
-  arrastrandoCorazon = false;
-}
-}
-
-  } else {
-
-        // Detectamos los clics en las fotografías de LA CURA.
-    if (pantalla === 1) {
-
-              // Al entrar a LA CURA, empieza la música.
-      if (pantalla === 1 && audioCura) {
-        userStartAudio();
-
-        audioCura.stop();
-        audioCura.play();
-
-        curaSonando = true;
-      }
-
-      // Las tres fotografías ocupan la misma franja vertical.
-      if (mouseY > 220 && mouseY < 470) {
-
-        if (mouseX > 60 && mouseX < 290) {
-          recuerdo = 1;
-        }
-
-        else if (mouseX > 335 && mouseX < 565) {
-          recuerdo = 2;
-        }
-
-        else if (mouseX > 610 && mouseX < 840) {
-          recuerdo = 3;
-        }
-      }
-    }
-
-    // Tomar el labial en SIFRINITA.
-    if (pantalla === 2) {
-      if (
-        mouseX > labialX && mouseX < labialX + 35 &&
-        mouseY > labialY - 45 && mouseY < labialY + 65
-      ) {
-        arrastrandoLabial = true;
-        desplazamientoLabialX = mouseX - labialX;
-        desplazamientoLabialY = mouseY - labialY;
-      }
-    }
-
-    // Tomar la estrella en MADRID.
-    if (pantalla === 3) {
-      if (
-        mouseX > estrellaX - 35 &&
-        mouseX < estrellaX + 35 &&
-        mouseY > estrellaY - 35 &&
-        mouseY < estrellaY + 35
-      ) {
-        arrastrandoEstrella = true;
-      }
-    }
-
-    // Tomar el corazón en 911.
-    if (pantalla === 4 && corazonEntregado === false) {
-
-      if (
-        mouseX > corazonX - 40 &&
-        mouseX < corazonX + 40 &&
-        mouseY > corazonY - 35 &&
-        mouseY < corazonY + 45
-      ) {
-        arrastrandoCorazon = true;
-      }
-    }
-
-    // Encontrar a la persona en IBIZA.
-    if (pantalla === 5) {
-
-      if (
-        mouseX > 640 && mouseX < 720 &&
-        mouseY > 300 && mouseY < 420
-      ) {
-        personaEncontrada = true;
-      }
-    }
-
-    // En una canción, revisamos el botón para volver.
+  if (pantalla >= 1 && pantalla <= 5) {
     if (
-      mouseX > 45 && mouseX < 205 &&
-      mouseY > 30 && mouseY < 75
+      mouseX >= 45 && mouseX <= 205 &&
+      mouseY >= 30 && mouseY <= 75
     ) {
-              // Detener LA CURA al salir de su escena.
-      if (pantalla === 1 && audioCura) {
-        audioCura.stop();
-        curaSonando = false;
-      }
+      detenerMusica();
       pantalla = 0;
       recuerdo = 0;
       arrastrandoLabial = false;
       arrastrandoEstrella = false;
       arrastrandoCorazon = false;
+      return;
+    }
+
+    if (pantalla === 1 && mouseY >= 220 && mouseY <= 470) {
+      if (mouseX >= 60 && mouseX <= 290) recuerdo = 1;
+      else if (mouseX >= 335 && mouseX <= 565) recuerdo = 2;
+      else if (mouseX >= 610 && mouseX <= 840) recuerdo = 3;
+    }
+
+    if (
+      pantalla === 2 &&
+      mouseX >= labialX && mouseX <= labialX + 35 &&
+      mouseY >= labialY - 45 && mouseY <= labialY + 65
+    ) {
+      arrastrandoLabial = true;
+      desplazamientoLabialX = mouseX - labialX;
+      desplazamientoLabialY = mouseY - labialY;
+    }
+
+    if (
+      pantalla === 3 &&
+      mouseX >= estrellaX - 35 && mouseX <= estrellaX + 35 &&
+      mouseY >= estrellaY - 35 && mouseY <= estrellaY + 35
+    ) {
+      arrastrandoEstrella = true;
+    }
+
+    if (
+      pantalla === 4 && !corazonEntregado &&
+      mouseX >= corazonX - 40 && mouseX <= corazonX + 40 &&
+      mouseY >= corazonY - 35 && mouseY <= corazonY + 45
+    ) {
+      arrastrandoCorazon = true;
+    }
+
+    if (
+      pantalla === 5 &&
+      mouseX >= 640 && mouseX <= 720 &&
+      mouseY >= 300 && mouseY <= 420
+    ) {
+      personaEncontrada = true;
     }
   }
-
+}
 
 function mouseDragged() {
 
