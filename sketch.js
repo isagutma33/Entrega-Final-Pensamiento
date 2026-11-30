@@ -29,9 +29,9 @@ let imagenLabial;
 let imagenEstrella;
 let imagenCorazon;
 
-let imagen Mujer:
-let silueta Mujer:
-let silueta Hombre: 
+let imagenMujer;
+let siluetaMujer;
+let siluetaHombre;
 
 // Indica si la canción está sonando.
 let musicaSonando = false;
@@ -83,9 +83,9 @@ fondoSifrinita = loadImage("assets/fondo sifrinita.jpg");
   imagenCorazon = loadImage("assets/corazon.png");
 
   //fotos personajes 
-  let imagen Mujer = loadImage("assets/imagen mujer.png");
-  let silueta Hombre = loadImage("assets/silueta hombre de lado.png");
-let silueta Mujer = loadImage("assets/silueta mujer de lado.png");
+  let imagenMujer = loadImage("assets/imagen mujer.png");
+  let siluetaHombre = loadImage("assets/silueta hombre de lado.png");
+let siluetaMujer = loadImage("assets/silueta mujer de lado.png");
 
 }
 
@@ -329,63 +329,49 @@ rect(45, 215, 810, 280);
       fill(80, 55, 110);
       circle(740, 270, 65);
 
-      // Personas del fondo.
-      fill(85, 75, 100);
+// Personas que están en la fiesta.
+image(imagenPersona1, 140, 325, 80, 145);
+image(imagenPersona2, 300, 310, 80, 160);
+image(imagenPersona1, 460, 330, 80, 140);
 
-      circle(180, 345, 45);
-      rect(155, 375, 50, 95, 10);
+// Persona que el visitante debe encontrar.
+// Su imagen queda dentro de la zona donde se puede hacer clic.
+image(imagenPersona2, 640, 300, 80, 170);
 
-      circle(340, 330, 45);
-      rect(315, 360, 50, 110, 10);
+// Mientras no la encontremos, podemos explorar con el foco.
+if (personaEncontrada === false) {
 
-      circle(500, 350, 45);
-      rect(475, 380, 50, 90, 10);
+  // El foco sigue al mouse dentro de la fiesta.
+  if (
+    mouseX > 120 && mouseX < 780 &&
+    mouseY > 290 && mouseY < 420
+  ) {
+    fill(255, 225, 150, 90);
+    circle(mouseX, mouseY, 150);
+  }
 
-      // Persona que vamos a encontrar.
-      // Primero aparece en un tono oscuro.
-      fill(100, 65, 85);
-      circle(680, 340, 50);
-      rect(652, 375, 56, 95, 10);
+  // Cuando el foco pasa sobre ella, aparece la indicación.
+  if (
+    mouseX > 640 && mouseX < 720 &&
+    mouseY > 300 && mouseY < 420
+  ) {
+    // Dibujamos el personaje encima de la luz.
+    image(imagenPersona2, 640, 300, 80, 170);
 
-      // Mientras no la encontremos, el foco sigue al mouse.
-      if (personaEncontrada === false) {
+    fill(255);
+    textSize(13);
+    text("HAZ CLIC", 650, 280);
+  }
 
-        // El foco aparece solamente dentro de la fiesta.
-        if (
-          mouseX > 120 && mouseX < 780 &&
-          mouseY > 290 && mouseY < 420
-        ) {
-          // El cuarto número controla la transparencia.
-          fill(255, 225, 150, 90);
-          circle(mouseX, mouseY, 150);
-        }
+} else {
 
-        // Si el mouse pasa sobre ella, se ilumina.
-        if (
-          mouseX > 640 && mouseX < 720 &&
-          mouseY > 300 && mouseY < 420
-        ) {
-          fill(230, 100, 110);
-          circle(680, 340, 50);
-          rect(652, 375, 56, 95, 10);
+  // Al encontrarla, el foco queda fijo.
+  fill(255, 225, 150, 90);
+  circle(680, 365, 200);
 
-          fill(255);
-          textSize(13);
-          text("HAZ CLIC", 650, 280);
-        }
-
-      } else {
-
-        // Una vez encontrada, la luz queda fija sobre ella.
-        fill(255, 225, 150, 90);
-        circle(680, 365, 200);
-
-        // Dibujamos nuevamente a la persona iluminada.
-        fill(230, 100, 110);
-        circle(680, 340, 50);
-        rect(652, 375, 56, 95, 10);
-      }
-
+  // Dibujamos el personaje encima del foco.
+  image(imagenPersona2, 640, 300, 80, 170);
+}
       // Texto debajo de la escena.
       fill(30);
       textSize(18);
@@ -435,18 +421,8 @@ rect(45, 215, 810, 280);
       rect(590, 250, 140, 220, 12);
       noStroke();
 
-      // Personaje izquierdo.
-      fill(45);
-      circle(260, 290, 55);
-      rect(230, 325, 60, 100, 10);
-
-      // Piernas.
-      stroke(45);
-      strokeWeight(8);
-      line(245, 420, 235, 460);
-      line(275, 420, 285, 460);
-      noStroke();
-
+     image(siluetaHombre, 200, 265, 120, 195);
+     image(siluetaMujer, 600, 265, 120, 195);
       // Personaje derecho.
       fill(180, 40, 50);
       circle(660, 290, 55);
@@ -516,15 +492,9 @@ rect(45, 215, 810, 280);
       circle(680, 250, 5);
       circle(800, 360, 4);
 
-      // Personaje izquierdo.
-      fill(230, 220, 205);
-      circle(370, 405, 35);
-      rect(350, 428, 40, 55, 8);
-
-      // Personaje derecho.
-      fill(180, 40, 50);
-      circle(530, 405, 35);
-      rect(510, 428, 40, 55, 8);
+      //personajes 
+      image(siluetaHombre, 335, 380, 70, 110);
+      image(siluetaMujer, 495, 380, 70, 110);
 
       // Palabras que permanecen después de descubrirlas.
       fill(255, 240, 195);
