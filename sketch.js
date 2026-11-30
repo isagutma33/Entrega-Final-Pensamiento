@@ -302,9 +302,12 @@ if (
         45, 175
       );
 
-      // Fondo oscuro de la fiesta.
-      fill(35, 28, 48);
-      rect(45, 215, 810, 280);
+     // Fotografía de la fiesta.
+image(fondoIbiza, 45, 215, 810, 280);
+
+// Oscurecemos la fotografía para destacar el foco.
+fill(20, 10, 35, 160);
+rect(45, 215, 810, 280);
 
       // Luces decorativas.
       fill(90, 45, 100);
@@ -407,9 +410,12 @@ if (
         45, 175
       );
 
-      // Fondo de la escena.
-      fill(235, 215, 205);
-      rect(45, 215, 810, 280);
+      // Fotografía de fondo.
+image(fondo911, 45, 215, 810, 280);
+
+// Capa clara para distinguir los personajes y el corazón.
+fill(248, 242, 229, 100);
+rect(45, 215, 810, 280);
 
       // Zona donde debemos soltar el corazón.
       // Dibujamos el recuadro antes que los personajes.
@@ -442,18 +448,14 @@ if (
       line(675, 420, 685, 460);
       noStroke();
 
-      // Corazón: dos círculos y un triángulo.
-      // Todas sus partes dependen de la misma posición.
-      fill(220, 45, 65);
-
-      circle(corazonX - 15, corazonY - 10, 40);
-      circle(corazonX + 15, corazonY - 10, 40);
-
-      triangle(
-        corazonX - 34, corazonY,
-        corazonX + 34, corazonY,
-        corazonX, corazonY + 40
-      );
+     // Imagen del corazón centrada en su zona de arrastre.
+image(
+  imagenCorazon,
+  corazonX - 35,
+  corazonY - 30,
+  70,
+  70
+);
 
       // Texto debajo de la escena.
       fill(30);
@@ -488,9 +490,12 @@ if (
         45, 175
       );
 
-      // Cielo nocturno.
-      fill(40, 45, 75);
-      rect(45, 215, 810, 280);
+     // Fotografía nocturna.
+image(fondoMadrid, 45, 215, 810, 280);
+
+// Capa oscura para que las palabras se puedan leer.
+fill(15, 20, 45, 100);
+rect(45, 215, 810, 280);
 
       // Pequeños puntos de luz.
       fill(255, 240, 195);
@@ -527,20 +532,14 @@ if (
         text("DESPEDIDA", 650, 350);
       }
 
-      // Estrella provisional formada por dos triángulos.
-      fill(245, 205, 100);
-
-      triangle(
-        estrellaX, estrellaY - 30,
-        estrellaX - 27, estrellaY + 17,
-        estrellaX + 27, estrellaY + 17
-      );
-
-      triangle(
-        estrellaX, estrellaY + 30,
-        estrellaX - 27, estrellaY - 17,
-        estrellaX + 27, estrellaY - 17
-      );
+      // Imagen de la estrella centrada en su posición.
+image(
+  imagenEstrella,
+  estrellaX - 30,
+  estrellaY - 30,
+  60,
+  60
+);
 
       // Texto debajo de la escena.
       fill(30);
@@ -570,9 +569,8 @@ if (
         45, 175
       );
 
-      // Fondo del espacio de baile.
-      fill(230, 202, 199);
-      rect(45, 215, 810, 250);
+     // Fotografía del espacio de baile.
+image(fondoSifrinita, 45, 215, 810, 250);
 
       // Luces decorativas.
       fill(245, 220, 180);
@@ -635,17 +633,15 @@ if (
 
       // Dibujamos el labial al final para que quede encima.
 
-      // Base negra.
-      fill(30);
-      rect(labialX, labialY, 35, 65, 4);
+     // Labial con fondo transparente.
 
-      // Parte metálica.
-      fill(195, 170, 120);
-      rect(labialX + 3, labialY - 15, 29, 20);
-
-      // Barra roja.
-      fill(190, 35, 55);
-      rect(labialX + 7, labialY - 45, 21, 35, 5);
+image(
+  imagenLabial,
+  labialX,
+  labialY - 45,
+  35,
+  110
+);
     }
 
     // ESCENA DE LA CURA
