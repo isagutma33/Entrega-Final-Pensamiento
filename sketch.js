@@ -8,11 +8,29 @@ let fotoReencuentro;
 let fotoDeseo;
 let fotoApego;
 
-// Audio de LA CURA.
+// Audio de las canciones
 let audioCura;
+let audioSifrinita;
+let audioMadrid;
+let audio911;
+let audioIbiza;
+
+// Guarda el audio de la canción que estamos visitando.
+let audioActual;
+
+// Fotografías de los fondos.
+let fondoSifrinita;
+let fondoMadrid;
+let fondo911;
+let fondoIbiza;
+
+// Imágenes de los objetos interactivos.
+let imagenLabial;
+let imagenEstrella;
+let imagenCorazon;
 
 // Indica si la canción está sonando.
-let curaSonando = false;
+let musicaSonando = false;
 
 // 0 = inicio
 // 1 = LA CURA
@@ -45,15 +63,32 @@ function preload() {
   fotoDeseo = loadImage("assets/deseo.jpg");
   fotoApego = loadImage("assets/apego.jpg");
   audioCura = loadSound("assets/LA CURA.mp3");
+   audioSifrinita = loadSound("assets/SIFRINITA.mp3");
+  audioMadrid = loadSound("assets/MADRID.mp3");
+  audio911 = loadSound("assets/911.mp3");
+  audioIbiza = loadSound("assets/IBIZA.mp3");
+
+fondoSifrinita = loadImage("assets/fondo-sifrinita.jpg");
+  fondoMadrid = loadImage("assets/fondo-madrid.jpg");
+  fondo911 = loadImage("assets/fondo-911.jpg");
+  fondoIbiza = loadImage("assets/fondo-ibiza.jpg");
+
+  // Objetos que el visitante puede arrastrar.
+  imagenLabial = loadImage("assets/labial.png");
+  imagenEstrella = loadImage("assets/estrella.png");
+  imagenCorazon = loadImage("assets/corazon.png");
 }
 
 function setup() {
   createCanvas(900, 650);
   textFont("Arial");
 
-  audioCura.onended(function() {
-    curaSonando = false;
-  });
+  // Cuando termina una canción, actualizamos el botón.
+  audioCura.onended(musicaTerminada);
+  audioSifrinita.onended(musicaTerminada);
+  audioMadrid.onended(musicaTerminada);
+  audio911.onended(musicaTerminada);
+  audioIbiza.onended(musicaTerminada);
 }
 
 function draw() {
@@ -61,6 +96,27 @@ function draw() {
 
   noStroke();
   textAlign(LEFT, TOP);
+
+  // Botón de música para las escenas y sus portadas.
+if (
+  (pantalla >= 1 && pantalla <= 5) ||
+  (pantalla >= 11 && pantalla <= 15)
+) {
+  fill(180, 40, 50);
+  rect(620, 30, 235, 45, 8);
+
+  fill(255);
+  textSize(15);
+  textAlign(CENTER, CENTER);
+
+  if (musicaSonando === true) {
+    text("DETENER MÚSICA", 737, 52);
+  } else {
+    text("REPRODUCIR MÚSICA", 737, 52);
+  }
+
+  textAlign(LEFT, TOP);
+}
 
     // SEPARADORES: PORTADAS DE LAS CANCIONES
   if (pantalla >= 11 && pantalla <= 15) {
@@ -595,23 +651,6 @@ function draw() {
     // ESCENA DE LA CURA
     if (pantalla === 1) {
 
-      // Botón de música, arriba a la derecha.
-      fill(180, 40, 50);
-      rect(620, 30, 235, 45, 8);
-
-      fill(255);
-      textSize(15);
-      textAlign(CENTER, CENTER);
-
-      if (curaSonando === true) {
-        text("DETENER MÚSICA", 737, 52);
-      } else {
-        text("REPRODUCIR MÚSICA", 737, 52);
-      }
-
-      // Restaurar la alineación para los demás textos.
-      textAlign(LEFT, TOP);
-
       // Instrucción para el visitante.
       fill(80);
       textSize(16);
@@ -687,29 +726,29 @@ function draw() {
 
 function mousePressed() {
 
-      // Botón para detener o reproducir LA CURA.
-  if (pantalla === 1) {
-    if (
-      mouseX > 620 && mouseX < 855 &&
-      mouseY > 30 && mouseY < 75
-    ) {
-      if (audioCura) {
-
-        if (curaSonando === true) {
-          audioCura.stop();
-          curaSonando = false;
-
-        } else {
-          userStartAudio();
-          audioCura.play();
-          curaSonando = true;
-        }
+// Botón de música para cualquier canción.
+if (
+  (pantalla >= 1 && pantalla <= 5) ||
+  (pantalla >= 11 && pantalla <= 15)
+) {
+  if (
+    mouseX > 620 && mouseX < 855 &&
+    mouseY > 30 && mouseY < 75
+  ) {
+    if (audioActual) {
+      if (musicaSonando === true) {
+        detenerMusica();
+      } else {
+        userStartAudio();
+        audioActual.play();
+        musicaSonando = true;
       }
-
-      // Este clic ya fue atendido.
-      return;
     }
+
+    // Este clic ya fue atendido.
+    return;
   }
+}
 
       // Botones de los separadores.
   if (pantalla >= 11 && pantalla <= 15) {
@@ -734,50 +773,61 @@ function mousePressed() {
     return;
   }
 
-  // Revisamos los botones si estamos en el inicio.
-  if (pantalla === 0) {
+  // Los cinco botones están en la misma franja.
+if (mouseY > 525 && mouseY < 575) {
 
-    // Todos los botones están en esta misma franja vertical.
-    if (mouseY > 525 && mouseY < 575) {
+  // LA CURA.
+  if (mouseX > 45 && mouseX < 195) {
+    pantalla = 11;
+    recuerdo = 0;
 
-      // LA CURA
-      if (mouseX > 45 && mouseX < 195) {
-        pantalla = 11;
-      }
+    iniciarMusica(audioCura);
+  }
 
-      // SIFRINITA
-      else if (mouseX > 210 && mouseX < 360) {
-        pantalla = 12;
-        fraseSifrinita = false;
-        labialX = 100;
-        labialY = 400;
-        arrastrandoLabial = false;
-      }
+  // SIFRINITA.
+  else if (mouseX > 210 && mouseX < 360) {
+    pantalla = 12;
 
-      // MADRID
-      else if (mouseX > 375 && mouseX < 525) {
-        pantalla = 13;
-        estrellaX = 100;
-        estrellaY = 330;
-        recorridoMadrid = 0;
-        arrastrandoEstrella = false;
-      }
+    fraseSifrinita = false;
+    labialX = 100;
+    labialY = 400;
+    arrastrandoLabial = false;
 
-      // 911
-      else if (mouseX > 540 && mouseX < 690) {
-        pantalla = 14;
-        corazonX = 360;
-        corazonY = 360;
-        corazonEntregado = false;
-        arrastrandoCorazon = false;
-      }
+    iniciarMusica(audioSifrinita);
+  }
 
-      // IBIZA
-      else if (mouseX > 705 && mouseX < 855) {
-        pantalla = 15;
-        personaEncontrada = false;
-      }
-    }
+  // MADRID.
+  else if (mouseX > 375 && mouseX < 525) {
+    pantalla = 13;
+
+    estrellaX = 100;
+    estrellaY = 330;
+    recorridoMadrid = 0;
+    arrastrandoEstrella = false;
+
+    iniciarMusica(audioMadrid);
+  }
+
+  // 911.
+  else if (mouseX > 540 && mouseX < 690) {
+    pantalla = 14;
+
+    corazonX = 360;
+    corazonY = 360;
+    corazonEntregado = false;
+    arrastrandoCorazon = false;
+
+    iniciarMusica(audio911);
+  }
+
+  // IBIZA.
+  else if (mouseX > 705 && mouseX < 855) {
+    pantalla = 15;
+    personaEncontrada = false;
+
+    iniciarMusica(audioIbiza);
+  }
+}
 
   } else {
 
@@ -947,4 +997,31 @@ function mouseReleased() {
   arrastrandoLabial = false;
   arrastrandoEstrella = false;
   arrastrandoCorazon = false;
+}
+// Se ejecuta cuando termina el audio.
+function musicaTerminada() {
+  musicaSonando = false;
+}
+
+// Detiene la canción que estamos escuchando.
+function detenerMusica() {
+  if (audioActual) {
+    audioActual.stop();
+  }
+
+  musicaSonando = false;
+}
+
+// Recibe la canción que queremos escuchar y la inicia.
+function iniciarMusica(cancion) {
+  // Primero detenemos cualquier canción anterior.
+  detenerMusica();
+
+  // Guardamos la nueva canción.
+  audioActual = cancion;
+
+  // Activamos el sonido y comenzamos.
+  userStartAudio();
+  audioActual.play();
+  musicaSonando = true;
 }
