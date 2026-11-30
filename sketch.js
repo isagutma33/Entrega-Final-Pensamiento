@@ -886,7 +886,7 @@ if (
       arrastrandoCorazon = false;
     }
   }
-}
+
 
 function mouseDragged() {
 
