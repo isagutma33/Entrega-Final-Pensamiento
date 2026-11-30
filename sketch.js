@@ -29,6 +29,10 @@ let imagenLabial;
 let imagenEstrella;
 let imagenCorazon;
 
+let imagen Mujer:
+let silueta Mujer:
+let silueta Hombre: 
+
 // Indica si la canción está sonando.
 let musicaSonando = false;
 
@@ -77,6 +81,12 @@ fondoSifrinita = loadImage("assets/fondo sifrinita.jpg");
   imagenLabial = loadImage("assets/labial.png");
   imagenEstrella = loadImage("assets/estrella.png");
   imagenCorazon = loadImage("assets/corazon.png");
+
+  //fotos personajes 
+  let imagen Mujer = loadImage("assets/imagen mujer.png");
+  let silueta Hombre = loadImage("assets/silueta hombre de lado.png");
+let silueta Mujer = loadImage("assets/silueta mujer de lado.png");
+
 }
 
 function setup() {
